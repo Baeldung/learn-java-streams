@@ -117,8 +117,7 @@ class JavaStreamsUnitTest {
 
         // Uncommenting the next line would break the lambda below:
         // summaryConnector = "changed connector"; // Compile-time error: not
-        // effectively final Unchanged: // suffix = "overdue"; // Compile-time error:
-        // not effectively final
+        // effectively final
 
         Task t1 = new Task("T1", "Task Name", "Task Description", LocalDate.of(2050, 1, 1));
 
