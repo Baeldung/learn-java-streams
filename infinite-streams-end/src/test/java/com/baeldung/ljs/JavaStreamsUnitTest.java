@@ -103,7 +103,7 @@ class JavaStreamsUnitTest {
     }
 
     @Test
-    void whenUsingStreamIterate_thenChecksAllMaintenanceTasksAreInProgress() {
+    void whenUsingStreamIterate_thenChecksNotAllMaintenanceTasksAreDone() {
         Stream<Task> maintenanceTaskStream = Stream.iterate(
             new Task("M1", "Annual maintenance", "Yearly building maintenance", LocalDate.of(2025, 1, 1), TaskStatus.IN_PROGRESS),
             task -> new Task(task.getCode(), task.getName(), task.getDescription(), task.getDueDate()
@@ -115,7 +115,7 @@ class JavaStreamsUnitTest {
     }
 
     @Test
-    void whenUsingStreamGenerate_thenChecksNoTaskIsDoneInitially() {
+    void whenUsingStreamGenerate_thenChecksSomeTaskIsToDoInitially() {
         Stream<Task> defaultTaskStream = Stream.generate(() -> new Task("Code", "Default Task", "Default description", LocalDate.now(), TaskStatus.TO_DO));
 
         boolean noneToDo = defaultTaskStream.noneMatch(task -> task.getStatus() == TaskStatus.TO_DO);
