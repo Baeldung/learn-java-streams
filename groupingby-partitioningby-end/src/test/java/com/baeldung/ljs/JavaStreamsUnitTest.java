@@ -2,7 +2,6 @@ package com.baeldung.ljs;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.time.LocalDate;
 import java.util.Collection;
@@ -113,7 +112,9 @@ class JavaStreamsUnitTest {
             .collect(Collectors.partitioningBy(task -> task.getDueDate()
                 .isBefore(LocalDate.ofYearDay(2025, 200)), Collectors.mapping(Task::getName, Collectors.toSet())));
 
-        assertTrue(taskNamesByOverdue.containsKey(true));
+        assertEquals(
+            Set.of("John's house construction", "Thomas High School reparation", "Flower Cafe construction"),
+            taskNamesByOverdue.get(true));
     }
 
     @Test

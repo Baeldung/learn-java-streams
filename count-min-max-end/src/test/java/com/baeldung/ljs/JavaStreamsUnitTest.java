@@ -64,9 +64,9 @@ class JavaStreamsUnitTest {
     @Test
     void whenFindingMaxTaskOnEmptyList_thenReturnsEmptyOptional() {
         List<Task> emptyTasks = Collections.emptyList();
-        Optional<Task> earliestTask = emptyTasks.stream()
+        Optional<Task> latestTask = emptyTasks.stream()
             .max(Comparator.comparing(Task::getDueDate));
-        assertTrue(earliestTask.isEmpty());
+        assertTrue(latestTask.isEmpty());
     }
 
     @Test
